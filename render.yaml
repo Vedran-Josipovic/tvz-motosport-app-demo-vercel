@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: motorsport-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /hangfire
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ConnectionStrings__DefaultConnection
+        sync: false   # Set in Render dashboard: your Neon connection string
+      - key: Jwt__Secret
+        sync: false   # Set in Render dashboard: random 64-char string
+      - key: App__FrontendUrl
+        sync: false   # Set in Render dashboard: your Vercel URL (e.g. https://your-app.vercel.app)

@@ -1,0 +1,6 @@
+@MotorsportPlatform.Api_HostAddress = http://localhost:5007
+
+GET {{MotorsportPlatform.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

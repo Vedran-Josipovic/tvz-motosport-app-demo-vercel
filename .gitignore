@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Claude Code
+.claude/
+
+# -------------------------
+# Backend (.NET)
+# -------------------------
+backend/**/bin/
+backend/**/obj/
+backend/**/*.user
+backend/**/*.suo
+backend/.vs/
+*.nupkg
+
+# -------------------------
+# Frontend (Next.js)
+# -------------------------
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.env*.local
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Docker
+*.override.yml
+
+# Logs
+*.log
+npm-debug.log*

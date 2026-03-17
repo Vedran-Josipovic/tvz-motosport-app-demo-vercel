@@ -1,0 +1,59 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: motorsport-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: motorsport
+      POSTGRES_USER: motorsport
+      POSTGRES_PASSWORD: motorsport
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U motorsport -d motorsport"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: motorsport-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5000
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=motorsport;Username=motorsport;Password=motorsport"
+      Jwt__Secret: "CHANGE_ME_IN_PRODUCTION_USE_AT_LEAST_32_CHARS_PLEASE"
+      Jwt__Issuer: motorsport-platform
+      Jwt__Audience: motorsport-platform
+      App__BaseUrl: http://localhost:5000
+      App__FrontendUrl: http://localhost:3000
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:5000
+    container_name: motorsport-web
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
